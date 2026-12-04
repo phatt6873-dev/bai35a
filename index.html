@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài tập 35a — Game Lật Thẻ Tìm Cặp</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <!-- Thanh tiêu đề & bảng chỉ số -->
+    <header class="game-header">
+      <div class="title-block">
+        <div class="game-badge">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="8" height="8" rx="2"></rect>
+            <rect x="13" y="3" width="8" height="8" rx="2"></rect>
+            <rect x="3" y="13" width="8" height="8" rx="2"></rect>
+            <rect x="13" y="13" width="8" height="8" rx="2"></rect>
+          </svg>
+          <span>Bài tập 35a · Memory Match</span>
+        </div>
+        <h1 class="game-title">Lật Thẻ Tìm Cặp</h1>
+        <p class="game-subtitle">Tìm đủ 8 cặp trái cây giống nhau với ít lượt lật nhất</p>
+      </div>
+
+      <div class="hud-bar" role="region" aria-label="Thông số trò chơi">
+        <div class="stat-pill">
+          <span class="stat-label">Lượt lật</span>
+          <strong id="moves-count" class="stat-value">0</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Đã ghép</span>
+          <strong id="pairs-count" class="stat-value">0 / 8</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Thời gian</span>
+          <strong id="timer-display" class="stat-value">00:00</strong>
+        </div>
+        <div class="stat-pill stat-pill--best">
+          <span class="stat-label">Kỷ lục</span>
+          <strong id="best-score" class="stat-value">—</strong>
+        </div>
+
+        <button type="button" id="restart-btn" class="restart-btn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+            <path d="M3 3v5h5"></path>
+          </svg>
+          <span>Chơi lại</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Dòng trạng thái cho trình đọc màn hình & gợi ý nhanh -->
+    <p id="live-status" class="live-status" role="status" aria-live="polite">
+      Nhấn vào hai thẻ bất kỳ để bắt đầu tìm cặp giống nhau.
+    </p>
+
+    <!-- Lưới 16 thẻ bài (4x4 CSS Grid) -->
+    <section class="board-section" aria-label="Bàn chơi 16 thẻ bài">
+      <div id="card-grid" class="card-grid" role="grid"></div>
+    </section>
+  </main>
+
+  <!-- Bảng chúc mừng chiến thắng (<dialog> chuẩn native) -->
+  <dialog id="victory-modal" class="victory-modal" aria-labelledby="victory-title">
+    <div class="victory-card">
+      <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+
+      <div class="trophy-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+          <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+          <path d="M4 22h16"></path>
+          <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+          <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+          <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+        </svg>
+      </div>
+
+      <h2 id="victory-title" class="victory-title">Chúc mừng chiến thắng!</h2>
+      <p id="victory-subtitle" class="victory-subtitle">
+        Bạn đã mở thành công toàn bộ 8 cặp thẻ.
+      </p>
+
+      <div id="victory-stars" class="victory-stars" aria-label="Đánh giá thành tích"></div>
+
+      <div class="victory-stats">
+        <div class="victory-stat">
+          <span class="victory-stat-label">Tổng số lượt lật</span>
+          <strong id="final-moves" class="victory-stat-value">0</strong>
+        </div>
+        <div class="victory-stat">
+          <span class="victory-stat-label">Thời gian</span>
+          <strong id="final-time" class="victory-stat-value">00:00</strong>
+        </div>
+        <div class="victory-stat">
+          <span class="victory-stat-label">Kỷ lục tốt nhất</span>
+          <strong id="final-best" class="victory-stat-value">—</strong>
+        </div>
+      </div>
+
+      <div class="victory-actions">
+        <button type="button" id="play-again-btn" class="play-again-btn">
+          Chơi lại ngay
+        </button>
+        <button type="button" id="close-modal-btn" class="secondary-btn">
+          Xem bàn chơi
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
